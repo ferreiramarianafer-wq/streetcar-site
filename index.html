@@ -48,6 +48,7 @@ header nav a:hover{color:var(--ink);background:var(--surface-2)}
 @media(max-width:960px){header nav,.hact .out{display:none}.menu{display:grid}header .wrap{justify-content:space-between}
  header.open nav{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--bg);padding:12px 16px 20px;border-bottom:1px solid var(--line)}
  header.open nav a{font-size:18px;padding:14px}}
+@media(max-width:1180px){.hact .out{display:none}}
 @media(max-width:480px){.hact .btn{display:none}}
 
 /* hero */
@@ -182,6 +183,40 @@ header nav a:hover{color:var(--ink);background:var(--surface-2)}
 @media(max-width:1060px){.dl .grid3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.store .qr{display:none}}
 
+/* quem somos */
+.who{background:var(--surface);border-top:1px solid var(--line)}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.mvc{border-radius:24px;padding:32px;background:var(--brand);color:#fff}
+.mvc.alt{background:var(--surface-2);color:var(--ink)}
+.mvc small{font:600 14px var(--fs);opacity:.85}
+.mvc p{font:700 clamp(22px,2.4vw,28px)/1.3 var(--fd);letter-spacing:-.02em;margin-top:10px}
+.vt{margin:56px 0 20px;font-size:26px}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.val{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px}
+.val .ic{width:48px;height:48px;border-radius:14px;background:var(--surface-2);display:grid;place-items:center;color:var(--brand-ink);margin-bottom:16px}
+.val h3{font-size:19px;margin-bottom:6px}
+.val p{color:var(--muted);font-size:15px}
+@media(max-width:900px){.vals{grid-template-columns:1fr 1fr}.mv{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.vals{grid-template-columns:minmax(0,1fr)}.mvc{padding:24px}}
+/* parceiro */
+.partner .split{align-items:start}
+.ptypes{display:grid;gap:12px;margin-top:32px}
+.pt{padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.pt b{display:block;font-weight:600}
+.pt span{color:var(--muted);font-size:15px}
+.pform{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:28px;display:grid;gap:14px}
+.pform h3{font-size:24px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface-2);border-radius:999px;padding:4px}
+.seg button{min-height:44px;border:0;border-radius:999px;background:none;cursor:pointer;font:600 14px var(--fs);color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--brand);color:#fff}
+.fld{display:grid;gap:6px;font:600 14px var(--fs)}
+.fld input,.fld textarea{width:100%;min-height:52px;padding:12px 16px;border-radius:14px;background:var(--surface-2);border:1.5px solid var(--line-strong);font:400 16px var(--fs);resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--brand-ink);box-shadow:0 0 0 2px var(--brand-ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.perr{color:#ff7a7a;font:500 14px var(--fs);min-height:0}
+.perr:empty{display:none}
+.pnote{color:var(--muted);font-size:13px}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}.pform{padding:20px}}
 /* contato e rodapé */
 .cta{padding:0 0 96px}
 .cta .box{border-radius:32px;overflow:hidden;position:relative;min-height:420px;display:flex;align-items:flex-end}
@@ -209,7 +244,7 @@ footer a:hover{color:var(--brand-ink)}
  <div class="wrap">
   <a href="#inicio" aria-label="Street Car, início"><svg class="logo" viewBox="0 0 608.3 105.8" role="img" aria-label="Street Car"><g transform="translate(-20.79 -29.77) scale(1.6539) translate(10 0) skewX(-12)"><polygon points="30,18 80,18 80,34 36,34 36,42 52,42 44,58 28,58 20,50 20,28" fill="#6E9BFF"/><polygon points="70,82 20,82 20,66 64,66 64,58 48,58 56,42 72,42 80,50 80,72" fill="#1F5BFF"/></g><g transform="translate(152.39 16.42)"><path d="M28.1 74.7Q16.400000000000002 74.7 9.8 69.9Q3.2 65.1 2.8000000000000003 56.4H17.0Q17.400000000000002 59.0 20.150000000000002 61.05Q22.900000000000002 63.1 28.400000000000002 63.1Q32.6 63.1 35.35 61.650000000000006Q38.1 60.2 38.1 57.5Q38.1 55.099999999999994 36.0 53.65Q33.9 52.2 28.5 51.599999999999994L24.200000000000003 51.2Q14.3 50.2 9.350000000000001 45.7Q4.4 41.2 4.4 34.199999999999996Q4.4 28.4 7.300000000000001 24.499999999999996Q10.200000000000001 20.599999999999994 15.350000000000001 18.599999999999994Q20.5 16.599999999999994 27.1 16.599999999999994Q37.7 16.599999999999994 44.2 21.249999999999996Q50.7 25.9 51.0 34.699999999999996H36.800000000000004Q36.4 32.0 34.0 30.15Q31.6 28.299999999999997 26.900000000000002 28.299999999999997Q23.200000000000003 28.299999999999997 21.0 29.699999999999996Q18.8 31.099999999999994 18.8 33.5Q18.8 35.8 20.700000000000003 37.0Q22.6 38.199999999999996 26.900000000000002 38.699999999999996L31.200000000000003 39.1Q41.300000000000004 40.199999999999996 46.900000000000006 44.7Q52.5 49.2 52.5 56.8Q52.5 62.3 49.5 66.35Q46.5 70.4 41.0 72.55000000000001Q35.5 74.7 28.1 74.7Z M85.80000000000001 73.7Q77.5 73.7 72.4 71.65Q67.3 69.6 64.95 64.75Q62.6 59.9 62.6 51.599999999999994V3.3999999999999915H77.5V52.2Q77.5 56.099999999999994 79.55 58.15Q81.6 60.2 85.4 60.2H93.5V73.7ZM54.300000000000004 29.9V18.199999999999996H93.5V29.9Z M102.3 73.0V18.199999999999996H115.0V41.7H114.7Q114.7 30.099999999999994 119.65 23.799999999999997Q124.6 17.5 134.0 17.5H136.1V31.299999999999997H132.1Q125.5 31.299999999999997 121.9 34.849999999999994Q118.3 38.4 118.3 45.099999999999994V73.0Z M167.5 74.9Q160.5 74.9 155.14999999999998 72.5Q149.79999999999998 70.1 146.25 66.05Q142.7 62.0 140.85 56.95Q139.0 51.9 139.0 46.599999999999994V44.599999999999994Q139.0 39.1 140.85 34.05Q142.7 29.0 146.2 25.0Q149.7 21.0 154.95 18.65Q160.2 16.299999999999997 166.9 16.299999999999997Q175.7 16.299999999999997 181.75 20.249999999999996Q187.8 24.199999999999996 191.0 30.549999999999997Q194.2 36.9 194.2 44.4V49.8H145.7V40.699999999999996H184.5L179.3 44.9Q179.3 40.0 177.9 36.5Q176.5 33.0 173.75 31.15Q171.0 29.299999999999997 166.9 29.299999999999997Q162.7 29.299999999999997 159.8 31.199999999999996Q156.9 33.099999999999994 155.4 36.75Q153.9 40.4 153.9 45.7Q153.9 50.599999999999994 155.3 54.25Q156.7 57.9 159.7 59.9Q162.7 61.9 167.5 61.9Q171.9 61.9 174.7 60.2Q177.5 58.5 178.5 56.0H193.2Q192.0 61.5 188.5 65.8Q185.0 70.1 179.7 72.5Q174.4 74.9 167.5 74.9Z M227.9 74.9Q220.9 74.9 215.55 72.5Q210.2 70.1 206.64999999999998 66.05Q203.1 62.0 201.25 56.95Q199.4 51.9 199.4 46.599999999999994V44.599999999999994Q199.4 39.1 201.25 34.05Q203.1 29.0 206.6 25.0Q210.1 21.0 215.35 18.65Q220.6 16.299999999999997 227.3 16.299999999999997Q236.1 16.299999999999997 242.14999999999998 20.249999999999996Q248.2 24.199999999999996 251.39999999999998 30.549999999999997Q254.6 36.9 254.6 44.4V49.8H206.1V40.699999999999996H244.9L239.7 44.9Q239.7 40.0 238.3 36.5Q236.9 33.0 234.15 31.15Q231.4 29.299999999999997 227.3 29.299999999999997Q223.1 29.299999999999997 220.2 31.199999999999996Q217.3 33.099999999999994 215.8 36.75Q214.3 40.4 214.3 45.7Q214.3 50.599999999999994 215.7 54.25Q217.1 57.9 220.1 59.9Q223.1 61.9 227.9 61.9Q232.3 61.9 235.10000000000002 60.2Q237.9 58.5 238.9 56.0H253.6Q252.4 61.5 248.9 65.8Q245.4 70.1 240.10000000000002 72.5Q234.8 74.9 227.9 74.9Z M288.1 73.7Q279.8 73.7 274.70000000000005 71.65Q269.6 69.6 267.25 64.75Q264.9 59.9 264.9 51.599999999999994V3.3999999999999915H279.8V52.2Q279.8 56.099999999999994 281.85 58.15Q283.9 60.2 287.7 60.2H295.8V73.7ZM256.6 29.9V18.199999999999996H295.8V29.9Z M329.2 74.9Q322.1 74.9 316.85 72.55000000000001Q311.6 70.2 308.1 66.2Q304.6 62.2 302.9 57.15Q301.2 52.099999999999994 301.2 46.7V44.8Q301.2 39.199999999999996 303.0 34.05Q304.8 28.9 308.3 24.9Q311.8 20.9 317.05 18.599999999999998Q322.3 16.299999999999997 329.1 16.299999999999997Q336.5 16.299999999999997 342.20000000000005 19.15Q347.90000000000003 22.0 351.30000000000007 27.099999999999998Q354.70000000000005 32.199999999999996 355.1 38.8H339.40000000000003Q339.0 35.1 336.45000000000005 32.55Q333.90000000000003 30.0 329.1 30.0Q325.1 30.0 322.45000000000005 32.0Q319.8 34.0 318.5 37.5Q317.2 41.0 317.2 45.8Q317.2 50.2 318.4 53.75Q319.6 57.3 322.25 59.25Q324.90000000000003 61.2 329.2 61.2Q332.40000000000003 61.2 334.65000000000003 60.05Q336.90000000000003 58.9 338.25 56.849999999999994Q339.6 54.8 339.90000000000003 52.099999999999994H355.5Q355.20000000000005 58.9 351.70000000000005 64.05Q348.20000000000005 69.2 342.40000000000003 72.05000000000001Q336.6 74.9 329.2 74.9Z M396.80000000000007 73.0V56.8H394.1V39.199999999999996Q394.1 35.0 392.1 32.9Q390.1 30.799999999999997 385.70000000000005 30.799999999999997Q383.50000000000006 30.799999999999997 379.90000000000003 30.9Q376.3 31.0 372.5 31.2Q368.70000000000005 31.4 365.6 31.599999999999994V18.099999999999994Q367.90000000000003 17.9 371.0 17.7Q374.1 17.5 377.40000000000003 17.4Q380.70000000000005 17.299999999999997 383.6 17.299999999999997Q392.00000000000006 17.299999999999997 397.75000000000006 19.699999999999996Q403.50000000000006 22.099999999999994 406.50000000000006 26.949999999999996Q409.50000000000006 31.799999999999997 409.50000000000006 39.4V73.0ZM379.3 74.4Q373.40000000000003 74.4 368.95000000000005 72.30000000000001Q364.50000000000006 70.2 362.00000000000006 66.25Q359.50000000000006 62.3 359.50000000000006 56.8Q359.50000000000006 50.8 362.6 46.949999999999996Q365.70000000000005 43.099999999999994 371.30000000000007 41.25Q376.90000000000003 39.4 384.20000000000005 39.4H395.90000000000003V48.3H384.1Q379.90000000000003 48.3 377.65000000000003 50.349999999999994Q375.40000000000003 52.4 375.40000000000003 55.9Q375.40000000000003 59.2 377.65000000000003 61.25Q379.90000000000003 63.3 384.1 63.3Q386.8 63.3 388.95000000000005 62.349999999999994Q391.1 61.4 392.5 59.099999999999994Q393.90000000000003 56.8 394.1 52.7L397.90000000000003 56.7Q397.40000000000003 62.4 395.15000000000003 66.3Q392.90000000000003 70.2 388.95000000000005 72.30000000000001Q385.00000000000006 74.4 379.3 74.4Z M421.1000000000001 73.0V18.199999999999996H433.80000000000007V41.7H433.50000000000006Q433.50000000000006 30.099999999999994 438.45000000000005 23.799999999999997Q443.4000000000001 17.5 452.80000000000007 17.5H454.9000000000001V31.299999999999997H450.9000000000001Q444.30000000000007 31.299999999999997 440.70000000000005 34.849999999999994Q437.1000000000001 38.4 437.1000000000001 45.099999999999994V73.0Z" fill="#F5F7FA"/></g></svg></a>
   <nav id="nav" aria-label="Principal">
-   <a href="#viajar">Viajar</a><a href="#seguranca">Segurança</a><a href="#dirigir">Dirigir</a><a href="#app">Ver o app</a><a href="#sobre">Sobre</a>
+   <a href="#viajar">Viajar</a><a href="#seguranca">Segurança</a><a href="#dirigir">Dirigir</a><a href="#quem-somos">Quem somos</a><a href="#parceiro">Seja parceiro</a><a href="#app">Ver o app</a>
   </nav>
   <div class="hact">
    <a class="btn sm out" href="https://wa.me/5511979511854?text=Oi!%20Vim%20pelo%20site%20da%20Street%20Car." target="_blank" rel="noopener">Falar com a gente</a>
@@ -326,6 +361,18 @@ footer a:hover{color:var(--brand-ink)}
  </div>
 </section>
 
+<section class="who" id="quem-somos">
+ <div class="wrap">
+  <div class="reveal"><div class="stripe"></div><h2>Quem <em>somos.</em></h2><p class="lead">A Street Car existe para uma coisa antes de tudo: levar cada pessoa ao seu destino com segurança.</p></div>
+  <div class="mv">
+   <div class="mvc reveal"><small>Missão</small><p>Levar cada pessoa ao seu destino com segurança, conforto e respeito: em cada corrida, a qualquer hora.</p></div>
+   <div class="mvc alt reveal"><small>Visão</small><p>Ser o jeito mais confiável de se mover nas cidades brasileiras. A escolha de quem não abre mão de chegar bem.</p></div>
+  </div>
+  <h3 class="vt reveal">Nossos valores</h3>
+  <div class="vals"><div class="val reveal"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h3>Segurança vem primeiro</h3><p>Nenhuma meta passa na frente dela. Motoristas avaliados, rota compartilhável e ajuda sempre à mão.</p></div><div class="val reveal"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3.5"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M2 20c.8-3.5 3.2-5.5 6-5.5s5.2 2 6 5.5M14 15c3.5-.6 6.5 1.4 7.5 5"/></svg></span><h3>Respeito em cada corrida</h3><p>Passageiro e motorista são tratados com a mesma dignidade. Ninguém é só um número.</p></div><div class="val reveal"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9a2.5 2.5 0 00-2.5-1.5c-1.6 0-2.7.9-2.7 2s1 1.6 2.7 2 2.7 1 2.7 2.2-1.2 2-2.7 2A2.7 2.7 0 019.3 15M12 6v1.5M12 16.5V18"/></svg></span><h3>Preço e rota às claras</h3><p>Você vê o valor antes de pedir e o caminho durante a viagem. Sem surpresas.</p></div><div class="val reveal"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><h3>Excelência no detalhe</h3><p>Carro limpo, motorista atencioso e app que responde rápido. O cuidado está nos detalhes.</p></div><div class="val reveal"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10l5-4 5 4v10M13 20V6l4-3 4 3v14M3 20h18M7 14h2M16 10h2M16 14h2"/></svg></span><h3>Mover a cidade junto</h3><p>Crescemos com os motoristas parceiros e com os bairros por onde passamos.</p></div><div class="val reveal"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 7a3.5 3.5 0 006 0zM19 7l-3 7a3.5 3.5 0 006 0z"/></svg></span><h3>Integridade sempre</h3><p>Fazemos o certo mesmo quando ninguém está olhando.</p></div></div>
+ </div>
+</section>
+
 <section class="story" id="sobre">
  <div class="wrap">
   <div class="reveal"><div class="stripe"></div><h2>Feito por <em>motoristas.</em></h2></div>
@@ -346,6 +393,32 @@ footer a:hover{color:var(--brand-ink)}
     </div>
    </div>
   </div>
+ </div>
+</section>
+
+<section class="partner" id="parceiro">
+ <div class="wrap split">
+  <div class="reveal">
+   <div class="stripe"></div>
+   <h2>Seja <em>parceiro.</em></h2>
+   <p class="lead">A Street Car cresce junto com quem faz a cidade andar. Escolha como quer participar e fale com a nossa equipe.</p>
+   <div class="ptypes">
+    <div class="pt"><b>Motorista parceiro</b><span>Taxa de ganho maior, suporte 24 horas e aprovação feita pela nossa equipe.</span></div>
+    <div class="pt"><b>Empresa parceira</b><span>Corridas para a sua equipe e seus clientes, com atendimento próximo.</span></div>
+    <div class="pt"><b>Comércio e divulgação</b><span>Divulgue sua marca para quem anda pela região e fortaleça o bairro.</span></div>
+   </div>
+  </div>
+  <form class="pform reveal" id="pform" novalidate>
+   <h3>Quero ser parceiro</h3>
+   <div class="seg" role="group" aria-label="Tipo de parceria"><button type="button" data-t="Motorista parceiro" aria-pressed="true">Motorista</button><button type="button" data-t="Empresa parceira" aria-pressed="false">Empresa</button><button type="button" data-t="Comércio e divulgação" aria-pressed="false">Comércio</button></div>
+   <label class="fld"><span>Seu nome</span><input id="pNome" autocomplete="name"></label>
+   <label class="fld" id="empWrap" hidden><span>Nome da empresa</span><input id="pEmp" autocomplete="organization"></label>
+   <div class="two"><label class="fld"><span>Cidade</span><input id="pCidade" autocomplete="address-level2" placeholder="Itupeva, Jundiaí…"></label><label class="fld"><span>WhatsApp</span><input id="pTel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000"></label></div>
+   <label class="fld"><span>Mensagem (opcional)</span><textarea id="pMsg" rows="3" placeholder="Conte um pouco sobre você ou sua empresa"></textarea></label>
+   <p class="perr" id="perr" role="alert"></p>
+   <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+   <p class="pnote">Ao enviar, abrimos uma conversa no WhatsApp da Street Car com seus dados já escritos. Nada fica salvo neste site.</p>
+  </form>
  </div>
 </section>
 
@@ -373,7 +446,7 @@ footer a:hover{color:var(--brand-ink)}
  <div class="wrap">
   <div class="fgrid">
    <div><svg class="logo" viewBox="0 0 608.3 105.8" role="img" aria-label="Street Car"><g transform="translate(-20.79 -29.77) scale(1.6539) translate(10 0) skewX(-12)"><polygon points="30,18 80,18 80,34 36,34 36,42 52,42 44,58 28,58 20,50 20,28" fill="#6E9BFF"/><polygon points="70,82 20,82 20,66 64,66 64,58 48,58 56,42 72,42 80,50 80,72" fill="#1F5BFF"/></g><g transform="translate(152.39 16.42)"><path d="M28.1 74.7Q16.400000000000002 74.7 9.8 69.9Q3.2 65.1 2.8000000000000003 56.4H17.0Q17.400000000000002 59.0 20.150000000000002 61.05Q22.900000000000002 63.1 28.400000000000002 63.1Q32.6 63.1 35.35 61.650000000000006Q38.1 60.2 38.1 57.5Q38.1 55.099999999999994 36.0 53.65Q33.9 52.2 28.5 51.599999999999994L24.200000000000003 51.2Q14.3 50.2 9.350000000000001 45.7Q4.4 41.2 4.4 34.199999999999996Q4.4 28.4 7.300000000000001 24.499999999999996Q10.200000000000001 20.599999999999994 15.350000000000001 18.599999999999994Q20.5 16.599999999999994 27.1 16.599999999999994Q37.7 16.599999999999994 44.2 21.249999999999996Q50.7 25.9 51.0 34.699999999999996H36.800000000000004Q36.4 32.0 34.0 30.15Q31.6 28.299999999999997 26.900000000000002 28.299999999999997Q23.200000000000003 28.299999999999997 21.0 29.699999999999996Q18.8 31.099999999999994 18.8 33.5Q18.8 35.8 20.700000000000003 37.0Q22.6 38.199999999999996 26.900000000000002 38.699999999999996L31.200000000000003 39.1Q41.300000000000004 40.199999999999996 46.900000000000006 44.7Q52.5 49.2 52.5 56.8Q52.5 62.3 49.5 66.35Q46.5 70.4 41.0 72.55000000000001Q35.5 74.7 28.1 74.7Z M85.80000000000001 73.7Q77.5 73.7 72.4 71.65Q67.3 69.6 64.95 64.75Q62.6 59.9 62.6 51.599999999999994V3.3999999999999915H77.5V52.2Q77.5 56.099999999999994 79.55 58.15Q81.6 60.2 85.4 60.2H93.5V73.7ZM54.300000000000004 29.9V18.199999999999996H93.5V29.9Z M102.3 73.0V18.199999999999996H115.0V41.7H114.7Q114.7 30.099999999999994 119.65 23.799999999999997Q124.6 17.5 134.0 17.5H136.1V31.299999999999997H132.1Q125.5 31.299999999999997 121.9 34.849999999999994Q118.3 38.4 118.3 45.099999999999994V73.0Z M167.5 74.9Q160.5 74.9 155.14999999999998 72.5Q149.79999999999998 70.1 146.25 66.05Q142.7 62.0 140.85 56.95Q139.0 51.9 139.0 46.599999999999994V44.599999999999994Q139.0 39.1 140.85 34.05Q142.7 29.0 146.2 25.0Q149.7 21.0 154.95 18.65Q160.2 16.299999999999997 166.9 16.299999999999997Q175.7 16.299999999999997 181.75 20.249999999999996Q187.8 24.199999999999996 191.0 30.549999999999997Q194.2 36.9 194.2 44.4V49.8H145.7V40.699999999999996H184.5L179.3 44.9Q179.3 40.0 177.9 36.5Q176.5 33.0 173.75 31.15Q171.0 29.299999999999997 166.9 29.299999999999997Q162.7 29.299999999999997 159.8 31.199999999999996Q156.9 33.099999999999994 155.4 36.75Q153.9 40.4 153.9 45.7Q153.9 50.599999999999994 155.3 54.25Q156.7 57.9 159.7 59.9Q162.7 61.9 167.5 61.9Q171.9 61.9 174.7 60.2Q177.5 58.5 178.5 56.0H193.2Q192.0 61.5 188.5 65.8Q185.0 70.1 179.7 72.5Q174.4 74.9 167.5 74.9Z M227.9 74.9Q220.9 74.9 215.55 72.5Q210.2 70.1 206.64999999999998 66.05Q203.1 62.0 201.25 56.95Q199.4 51.9 199.4 46.599999999999994V44.599999999999994Q199.4 39.1 201.25 34.05Q203.1 29.0 206.6 25.0Q210.1 21.0 215.35 18.65Q220.6 16.299999999999997 227.3 16.299999999999997Q236.1 16.299999999999997 242.14999999999998 20.249999999999996Q248.2 24.199999999999996 251.39999999999998 30.549999999999997Q254.6 36.9 254.6 44.4V49.8H206.1V40.699999999999996H244.9L239.7 44.9Q239.7 40.0 238.3 36.5Q236.9 33.0 234.15 31.15Q231.4 29.299999999999997 227.3 29.299999999999997Q223.1 29.299999999999997 220.2 31.199999999999996Q217.3 33.099999999999994 215.8 36.75Q214.3 40.4 214.3 45.7Q214.3 50.599999999999994 215.7 54.25Q217.1 57.9 220.1 59.9Q223.1 61.9 227.9 61.9Q232.3 61.9 235.10000000000002 60.2Q237.9 58.5 238.9 56.0H253.6Q252.4 61.5 248.9 65.8Q245.4 70.1 240.10000000000002 72.5Q234.8 74.9 227.9 74.9Z M288.1 73.7Q279.8 73.7 274.70000000000005 71.65Q269.6 69.6 267.25 64.75Q264.9 59.9 264.9 51.599999999999994V3.3999999999999915H279.8V52.2Q279.8 56.099999999999994 281.85 58.15Q283.9 60.2 287.7 60.2H295.8V73.7ZM256.6 29.9V18.199999999999996H295.8V29.9Z M329.2 74.9Q322.1 74.9 316.85 72.55000000000001Q311.6 70.2 308.1 66.2Q304.6 62.2 302.9 57.15Q301.2 52.099999999999994 301.2 46.7V44.8Q301.2 39.199999999999996 303.0 34.05Q304.8 28.9 308.3 24.9Q311.8 20.9 317.05 18.599999999999998Q322.3 16.299999999999997 329.1 16.299999999999997Q336.5 16.299999999999997 342.20000000000005 19.15Q347.90000000000003 22.0 351.30000000000007 27.099999999999998Q354.70000000000005 32.199999999999996 355.1 38.8H339.40000000000003Q339.0 35.1 336.45000000000005 32.55Q333.90000000000003 30.0 329.1 30.0Q325.1 30.0 322.45000000000005 32.0Q319.8 34.0 318.5 37.5Q317.2 41.0 317.2 45.8Q317.2 50.2 318.4 53.75Q319.6 57.3 322.25 59.25Q324.90000000000003 61.2 329.2 61.2Q332.40000000000003 61.2 334.65000000000003 60.05Q336.90000000000003 58.9 338.25 56.849999999999994Q339.6 54.8 339.90000000000003 52.099999999999994H355.5Q355.20000000000005 58.9 351.70000000000005 64.05Q348.20000000000005 69.2 342.40000000000003 72.05000000000001Q336.6 74.9 329.2 74.9Z M396.80000000000007 73.0V56.8H394.1V39.199999999999996Q394.1 35.0 392.1 32.9Q390.1 30.799999999999997 385.70000000000005 30.799999999999997Q383.50000000000006 30.799999999999997 379.90000000000003 30.9Q376.3 31.0 372.5 31.2Q368.70000000000005 31.4 365.6 31.599999999999994V18.099999999999994Q367.90000000000003 17.9 371.0 17.7Q374.1 17.5 377.40000000000003 17.4Q380.70000000000005 17.299999999999997 383.6 17.299999999999997Q392.00000000000006 17.299999999999997 397.75000000000006 19.699999999999996Q403.50000000000006 22.099999999999994 406.50000000000006 26.949999999999996Q409.50000000000006 31.799999999999997 409.50000000000006 39.4V73.0ZM379.3 74.4Q373.40000000000003 74.4 368.95000000000005 72.30000000000001Q364.50000000000006 70.2 362.00000000000006 66.25Q359.50000000000006 62.3 359.50000000000006 56.8Q359.50000000000006 50.8 362.6 46.949999999999996Q365.70000000000005 43.099999999999994 371.30000000000007 41.25Q376.90000000000003 39.4 384.20000000000005 39.4H395.90000000000003V48.3H384.1Q379.90000000000003 48.3 377.65000000000003 50.349999999999994Q375.40000000000003 52.4 375.40000000000003 55.9Q375.40000000000003 59.2 377.65000000000003 61.25Q379.90000000000003 63.3 384.1 63.3Q386.8 63.3 388.95000000000005 62.349999999999994Q391.1 61.4 392.5 59.099999999999994Q393.90000000000003 56.8 394.1 52.7L397.90000000000003 56.7Q397.40000000000003 62.4 395.15000000000003 66.3Q392.90000000000003 70.2 388.95000000000005 72.30000000000001Q385.00000000000006 74.4 379.3 74.4Z M421.1000000000001 73.0V18.199999999999996H433.80000000000007V41.7H433.50000000000006Q433.50000000000006 30.099999999999994 438.45000000000005 23.799999999999997Q443.4000000000001 17.5 452.80000000000007 17.5H454.9000000000001V31.299999999999997H450.9000000000001Q444.30000000000007 31.299999999999997 440.70000000000005 34.849999999999994Q437.1000000000001 38.4 437.1000000000001 45.099999999999994V73.0Z" fill="#F5F7FA"/></g></svg><p class="muted" style="margin-top:16px;max-width:32ch">App de corrida com cobertura nacional. Cada corrida, monitorada.</p></div>
-   <div><h4>Street Car</h4><ul><li><a href="#viajar">Viajar</a></li><li><a href="#dirigir">Dirigir</a></li><li><a href="#seguranca">Segurança</a></li><li><a href="#sobre">Sobre nós</a></li></ul></div>
+   <div><h4>Street Car</h4><ul><li><a href="#viajar">Viajar</a></li><li><a href="#dirigir">Dirigir</a></li><li><a href="#seguranca">Segurança</a></li><li><a href="#quem-somos">Quem somos</a></li><li><a href="#parceiro">Seja parceiro</a></li></ul></div>
    <div><h4>Baixar</h4><ul><li><a href="https://play.google.com/store/apps/details?id=br.com.streetcar.passenger" target="_blank" rel="noopener">Passageiro · Android</a></li><li><a href="https://apps.apple.com/app/streetcar-passageiro/id6741884566" target="_blank" rel="noopener">Passageiro · iPhone</a></li><li><a href="https://play.google.com/store/apps/details?id=br.com.streetcar.driver" target="_blank" rel="noopener">Motorista · Android</a></li></ul></div>
    <div><h4>Contato</h4><ul><li><a href="https://wa.me/5511979511854" target="_blank" rel="noopener">WhatsApp (11) 97951-1854</a></li><li><a href="mailto:contato@streetcarbrasil.com.br">contato@streetcarbrasil.com.br</a></li><li><a href="https://instagram.com/streetcar.brasil" target="_blank" rel="noopener">Instagram @streetcar.brasil</a></li><li class="muted">Todos os dias, 24 horas</li></ul></div>
   </div>
@@ -396,6 +469,14 @@ document.getElementById('book').addEventListener('submit',e=>{e.preventDefault()
  const wa='https://wa.me/5511979511854?text='+encodeURIComponent(msg);
  res.innerHTML=`<b>${t?'Até '+esc(t):'Sua corrida'}</b><span class="muted">O app mostra o preço exato antes de você confirmar, sem surpresa. Prefere falar com a gente? Mandamos o valor pelo WhatsApp.</span><div class="row" style="margin-top:14px"><a class="btn" href="#baixar">Ver no app</a><a class="btn sec" href="${wa}" target="_blank" rel="noopener">Pedir pelo WhatsApp</a></div>`;
  res.classList.add('on')});
+const pf=document.getElementById('pform');let ptype='Motorista parceiro';
+pf.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{pf.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));ptype=b.dataset.t;document.getElementById('empWrap').hidden=ptype==='Motorista parceiro'}));
+pf.addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();const err=document.getElementById('perr');
+ if(!v('pNome')){err.textContent='Informe seu nome.';document.getElementById('pNome').focus();return}
+ if(v('pTel').replace(/\D/g,'').length<10){err.textContent='Informe um WhatsApp com DDD.';document.getElementById('pTel').focus();return}
+ err.textContent='';
+ const txt=['Oi! Quero ser parceiro da Street Car.','Tipo: '+ptype,'Nome: '+v('pNome'),ptype!=='Motorista parceiro'&&v('pEmp')?'Empresa: '+v('pEmp'):'',v('pCidade')?'Cidade: '+v('pCidade'):'','WhatsApp: '+v('pTel'),v('pMsg')?'Mensagem: '+v('pMsg'):''].filter(Boolean).join('\n');
+ window.open('https://wa.me/5511979511854?text='+encodeURIComponent(txt),'_blank','noopener')});
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
 document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
 }
