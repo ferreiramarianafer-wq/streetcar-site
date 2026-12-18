@@ -217,6 +217,71 @@ header nav a:hover{color:var(--ink);background:var(--surface-2)}
 .perr:empty{display:none}
 .pnote{color:var(--muted);font-size:13px}
 @media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}.pform{padding:20px}}
+/* interação */
+.heroimg{overflow:visible}
+.heroimg img{border-radius:28px}
+.heroimg::after{border-radius:28px}
+.fc{position:absolute;z-index:3;background:rgba(15,22,38,.94);border:1px solid var(--line);border-radius:18px;padding:12px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 18px 40px rgba(0,0,0,.45);font:600 14px var(--fs);transition:transform .25s ease-out;will-change:transform}
+.fc small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.fc .av{width:40px;height:40px;font-size:14px}
+.fc .pl{background:#f5f7fa;color:#070b14;border-radius:8px;padding:4px 8px;font:700 13px var(--fs);letter-spacing:.05em}
+.fc1{top:-22px;right:-18px}
+.fc2{top:42%;left:-34px}
+.fc3{bottom:86px;right:24px}
+.fc .st{color:#ffc23d;font-size:16px;letter-spacing:2px}
+.floaty{animation:fl 6s ease-in-out infinite}
+.fc2 .floaty,.fc2.floaty{animation-delay:-2s}
+@keyframes fl{50%{translate:0 -8px}}
+@media(max-width:900px){.fc1{right:8px;top:-16px}.fc2{left:auto;right:8px;top:auto;bottom:-22px}.fc3{display:none}.hero .wrap{gap:40px}}
+@media(max-width:420px){.fc{padding:10px 12px;font-size:13px}.fc .av{width:34px;height:34px}}
+/* rota */
+.route{padding:72px 0 88px;position:relative}
+.route .rt{position:relative;margin-top:40px}
+.route svg{width:100%;height:auto;display:block;overflow:visible}
+.rsteps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px}
+.rs{padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--surface);transition:border-color .3s,background .3s,transform .3s}
+.rs b{display:block;font:700 16px var(--fd);letter-spacing:-.01em;margin:6px 0 4px}
+.rs span{color:var(--muted);font-size:14px;line-height:1.4;display:block}
+.rs i{font:700 13px var(--fs);font-style:normal;color:var(--muted)}
+.rs.on{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 14%,var(--surface));transform:translateY(-4px)}
+.rs.on i{color:var(--brand-ink)}
+@media(max-width:900px){.rsteps{grid-template-columns:minmax(0,1fr)}.rs{display:grid;grid-template-columns:auto 1fr;column-gap:12px}.rs i{grid-row:span 2;align-self:center}.rs b{margin:0}.rs.on{transform:translateX(4px)}}
+/* vídeo */
+.video{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.video .split{grid-template-columns:minmax(0,1fr) auto}
+.vphone{position:relative;width:340px;aspect-ratio:540/1170;border-radius:44px;border:10px solid #1b2234;overflow:hidden;background:#070b14;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.vphone video{width:100%;height:100%;object-fit:cover;display:block}
+.vplay{position:absolute;inset:0;display:grid;place-items:center;background:rgba(7,11,20,.35);border:0;cursor:pointer;transition:opacity .25s}
+.vplay span{width:76px;height:76px;border-radius:50%;background:var(--brand);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(31,91,255,.25)}
+.vplay svg{width:30px;height:30px;fill:#fff;margin-left:4px}
+.vphone.playing .vplay{opacity:0}
+.vbar{position:absolute;left:16px;right:16px;bottom:14px;height:4px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden;pointer-events:none}
+.vbar i{display:block;height:100%;width:0;background:var(--brand-ink)}
+.chap{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:8px}
+.chap button{width:100%;display:flex;gap:14px;align-items:center;text-align:left;padding:12px 16px;border-radius:14px;border:1px solid transparent;background:none;cursor:pointer;color:var(--muted);font:500 16px var(--fs);transition:background .25s,color .25s,border-color .25s}
+.chap button:hover{background:var(--surface-2);color:var(--ink)}
+.chap button b{font:700 13px var(--fs);width:44px;flex:none;color:var(--muted)}
+.chap button.on{background:var(--surface-2);border-color:var(--brand);color:var(--ink)}
+.chap button.on b{color:var(--brand-ink)}
+@media(max-width:900px){.video .split{grid-template-columns:minmax(0,1fr);justify-items:center}.video .txt{justify-self:stretch}}
+@media(max-width:400px){.vphone{width:100%}}
+/* cartões vivos */
+.svc,.val{position:relative;transform-style:preserve-3d;transition:transform .2s ease-out,border-color .3s;--mx:50%;--my:50%}
+.svc::before,.val::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(260px circle at var(--mx) var(--my),rgba(110,155,255,.16),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.svc:hover::before,.val:hover::before{opacity:1}
+.svc:hover,.val:hover{border-color:#2c3a5c}
+.svc .ic,.val .ic{transition:transform .2s ease-out}
+.val:hover .ic{animation:pop .5s ease}
+@keyframes pop{40%{transform:scale(1.15) rotate(-8deg)}}
+/* faixa */
+.marq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;margin-bottom:96px;background:var(--bg)}
+.marq .mt{display:flex;gap:48px;width:max-content;animation:mq 38s linear infinite}
+.marq:hover .mt{animation-play-state:paused}
+.marq span{display:inline-flex;align-items:center;gap:48px;font:700 clamp(22px,3vw,34px) var(--fd);letter-spacing:-.02em;white-space:nowrap}
+.marq span::after{content:"";width:14px;height:14px;background:var(--brand);transform:skewX(-12deg)}
+.marq span:nth-child(even){color:var(--brand-ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marq .mt{animation:none;flex-wrap:wrap;width:auto;padding:0 24px}.floaty{animation:none}}
 /* contato e rodapé */
 .cta{padding:0 0 96px}
 .cta .box{border-radius:32px;overflow:hidden;position:relative;min-height:420px;display:flex;align-items:flex-end}
@@ -244,7 +309,7 @@ footer a:hover{color:var(--brand-ink)}
  <div class="wrap">
   <a href="#inicio" aria-label="Street Car, início"><svg class="logo" viewBox="0 0 608.3 105.8" role="img" aria-label="Street Car"><g transform="translate(-20.79 -29.77) scale(1.6539) translate(10 0) skewX(-12)"><polygon points="30,18 80,18 80,34 36,34 36,42 52,42 44,58 28,58 20,50 20,28" fill="#6E9BFF"/><polygon points="70,82 20,82 20,66 64,66 64,58 48,58 56,42 72,42 80,50 80,72" fill="#1F5BFF"/></g><g transform="translate(152.39 16.42)"><path d="M28.1 74.7Q16.400000000000002 74.7 9.8 69.9Q3.2 65.1 2.8000000000000003 56.4H17.0Q17.400000000000002 59.0 20.150000000000002 61.05Q22.900000000000002 63.1 28.400000000000002 63.1Q32.6 63.1 35.35 61.650000000000006Q38.1 60.2 38.1 57.5Q38.1 55.099999999999994 36.0 53.65Q33.9 52.2 28.5 51.599999999999994L24.200000000000003 51.2Q14.3 50.2 9.350000000000001 45.7Q4.4 41.2 4.4 34.199999999999996Q4.4 28.4 7.300000000000001 24.499999999999996Q10.200000000000001 20.599999999999994 15.350000000000001 18.599999999999994Q20.5 16.599999999999994 27.1 16.599999999999994Q37.7 16.599999999999994 44.2 21.249999999999996Q50.7 25.9 51.0 34.699999999999996H36.800000000000004Q36.4 32.0 34.0 30.15Q31.6 28.299999999999997 26.900000000000002 28.299999999999997Q23.200000000000003 28.299999999999997 21.0 29.699999999999996Q18.8 31.099999999999994 18.8 33.5Q18.8 35.8 20.700000000000003 37.0Q22.6 38.199999999999996 26.900000000000002 38.699999999999996L31.200000000000003 39.1Q41.300000000000004 40.199999999999996 46.900000000000006 44.7Q52.5 49.2 52.5 56.8Q52.5 62.3 49.5 66.35Q46.5 70.4 41.0 72.55000000000001Q35.5 74.7 28.1 74.7Z M85.80000000000001 73.7Q77.5 73.7 72.4 71.65Q67.3 69.6 64.95 64.75Q62.6 59.9 62.6 51.599999999999994V3.3999999999999915H77.5V52.2Q77.5 56.099999999999994 79.55 58.15Q81.6 60.2 85.4 60.2H93.5V73.7ZM54.300000000000004 29.9V18.199999999999996H93.5V29.9Z M102.3 73.0V18.199999999999996H115.0V41.7H114.7Q114.7 30.099999999999994 119.65 23.799999999999997Q124.6 17.5 134.0 17.5H136.1V31.299999999999997H132.1Q125.5 31.299999999999997 121.9 34.849999999999994Q118.3 38.4 118.3 45.099999999999994V73.0Z M167.5 74.9Q160.5 74.9 155.14999999999998 72.5Q149.79999999999998 70.1 146.25 66.05Q142.7 62.0 140.85 56.95Q139.0 51.9 139.0 46.599999999999994V44.599999999999994Q139.0 39.1 140.85 34.05Q142.7 29.0 146.2 25.0Q149.7 21.0 154.95 18.65Q160.2 16.299999999999997 166.9 16.299999999999997Q175.7 16.299999999999997 181.75 20.249999999999996Q187.8 24.199999999999996 191.0 30.549999999999997Q194.2 36.9 194.2 44.4V49.8H145.7V40.699999999999996H184.5L179.3 44.9Q179.3 40.0 177.9 36.5Q176.5 33.0 173.75 31.15Q171.0 29.299999999999997 166.9 29.299999999999997Q162.7 29.299999999999997 159.8 31.199999999999996Q156.9 33.099999999999994 155.4 36.75Q153.9 40.4 153.9 45.7Q153.9 50.599999999999994 155.3 54.25Q156.7 57.9 159.7 59.9Q162.7 61.9 167.5 61.9Q171.9 61.9 174.7 60.2Q177.5 58.5 178.5 56.0H193.2Q192.0 61.5 188.5 65.8Q185.0 70.1 179.7 72.5Q174.4 74.9 167.5 74.9Z M227.9 74.9Q220.9 74.9 215.55 72.5Q210.2 70.1 206.64999999999998 66.05Q203.1 62.0 201.25 56.95Q199.4 51.9 199.4 46.599999999999994V44.599999999999994Q199.4 39.1 201.25 34.05Q203.1 29.0 206.6 25.0Q210.1 21.0 215.35 18.65Q220.6 16.299999999999997 227.3 16.299999999999997Q236.1 16.299999999999997 242.14999999999998 20.249999999999996Q248.2 24.199999999999996 251.39999999999998 30.549999999999997Q254.6 36.9 254.6 44.4V49.8H206.1V40.699999999999996H244.9L239.7 44.9Q239.7 40.0 238.3 36.5Q236.9 33.0 234.15 31.15Q231.4 29.299999999999997 227.3 29.299999999999997Q223.1 29.299999999999997 220.2 31.199999999999996Q217.3 33.099999999999994 215.8 36.75Q214.3 40.4 214.3 45.7Q214.3 50.599999999999994 215.7 54.25Q217.1 57.9 220.1 59.9Q223.1 61.9 227.9 61.9Q232.3 61.9 235.10000000000002 60.2Q237.9 58.5 238.9 56.0H253.6Q252.4 61.5 248.9 65.8Q245.4 70.1 240.10000000000002 72.5Q234.8 74.9 227.9 74.9Z M288.1 73.7Q279.8 73.7 274.70000000000005 71.65Q269.6 69.6 267.25 64.75Q264.9 59.9 264.9 51.599999999999994V3.3999999999999915H279.8V52.2Q279.8 56.099999999999994 281.85 58.15Q283.9 60.2 287.7 60.2H295.8V73.7ZM256.6 29.9V18.199999999999996H295.8V29.9Z M329.2 74.9Q322.1 74.9 316.85 72.55000000000001Q311.6 70.2 308.1 66.2Q304.6 62.2 302.9 57.15Q301.2 52.099999999999994 301.2 46.7V44.8Q301.2 39.199999999999996 303.0 34.05Q304.8 28.9 308.3 24.9Q311.8 20.9 317.05 18.599999999999998Q322.3 16.299999999999997 329.1 16.299999999999997Q336.5 16.299999999999997 342.20000000000005 19.15Q347.90000000000003 22.0 351.30000000000007 27.099999999999998Q354.70000000000005 32.199999999999996 355.1 38.8H339.40000000000003Q339.0 35.1 336.45000000000005 32.55Q333.90000000000003 30.0 329.1 30.0Q325.1 30.0 322.45000000000005 32.0Q319.8 34.0 318.5 37.5Q317.2 41.0 317.2 45.8Q317.2 50.2 318.4 53.75Q319.6 57.3 322.25 59.25Q324.90000000000003 61.2 329.2 61.2Q332.40000000000003 61.2 334.65000000000003 60.05Q336.90000000000003 58.9 338.25 56.849999999999994Q339.6 54.8 339.90000000000003 52.099999999999994H355.5Q355.20000000000005 58.9 351.70000000000005 64.05Q348.20000000000005 69.2 342.40000000000003 72.05000000000001Q336.6 74.9 329.2 74.9Z M396.80000000000007 73.0V56.8H394.1V39.199999999999996Q394.1 35.0 392.1 32.9Q390.1 30.799999999999997 385.70000000000005 30.799999999999997Q383.50000000000006 30.799999999999997 379.90000000000003 30.9Q376.3 31.0 372.5 31.2Q368.70000000000005 31.4 365.6 31.599999999999994V18.099999999999994Q367.90000000000003 17.9 371.0 17.7Q374.1 17.5 377.40000000000003 17.4Q380.70000000000005 17.299999999999997 383.6 17.299999999999997Q392.00000000000006 17.299999999999997 397.75000000000006 19.699999999999996Q403.50000000000006 22.099999999999994 406.50000000000006 26.949999999999996Q409.50000000000006 31.799999999999997 409.50000000000006 39.4V73.0ZM379.3 74.4Q373.40000000000003 74.4 368.95000000000005 72.30000000000001Q364.50000000000006 70.2 362.00000000000006 66.25Q359.50000000000006 62.3 359.50000000000006 56.8Q359.50000000000006 50.8 362.6 46.949999999999996Q365.70000000000005 43.099999999999994 371.30000000000007 41.25Q376.90000000000003 39.4 384.20000000000005 39.4H395.90000000000003V48.3H384.1Q379.90000000000003 48.3 377.65000000000003 50.349999999999994Q375.40000000000003 52.4 375.40000000000003 55.9Q375.40000000000003 59.2 377.65000000000003 61.25Q379.90000000000003 63.3 384.1 63.3Q386.8 63.3 388.95000000000005 62.349999999999994Q391.1 61.4 392.5 59.099999999999994Q393.90000000000003 56.8 394.1 52.7L397.90000000000003 56.7Q397.40000000000003 62.4 395.15000000000003 66.3Q392.90000000000003 70.2 388.95000000000005 72.30000000000001Q385.00000000000006 74.4 379.3 74.4Z M421.1000000000001 73.0V18.199999999999996H433.80000000000007V41.7H433.50000000000006Q433.50000000000006 30.099999999999994 438.45000000000005 23.799999999999997Q443.4000000000001 17.5 452.80000000000007 17.5H454.9000000000001V31.299999999999997H450.9000000000001Q444.30000000000007 31.299999999999997 440.70000000000005 34.849999999999994Q437.1000000000001 38.4 437.1000000000001 45.099999999999994V73.0Z" fill="#F5F7FA"/></g></svg></a>
   <nav id="nav" aria-label="Principal">
-   <a href="#viajar">Viajar</a><a href="#seguranca">Segurança</a><a href="#dirigir">Dirigir</a><a href="#quem-somos">Quem somos</a><a href="#parceiro">Seja parceiro</a><a href="#app">Ver o app</a>
+   <a href="#como-funciona">Como funciona</a><a href="#seguranca">Segurança</a><a href="#dirigir">Dirigir</a><a href="#quem-somos">Quem somos</a><a href="#parceiro">Seja parceiro</a><a href="#app">Ver o app</a>
   </nav>
   <div class="hact">
    <a class="btn sm out" href="https://wa.me/5511979511854?text=Oi!%20Vim%20pelo%20site%20da%20Street%20Car." target="_blank" rel="noopener">Falar com a gente</a>
@@ -272,6 +337,9 @@ footer a:hover{color:var(--brand-ink)}
   <div class="heroimg">
    <img src="img/carro.webp" alt="Sedã preto com o logo Street Car na porta, numa avenida à noite" width="1600" height="900" fetchpriority="high">
    <div class="badge"><i class="g"></i><div>Rota monitorada<small>Do embarque até a sua porta</small></div></div>
+   <div class="fc fc1" data-d="22"><div class="floaty" style="display:flex;gap:12px;align-items:center"><span class="av">RM</span><div>Rafael chegou<small>Confira a placa antes de entrar</small></div><span class="pl">RTA 4E21</span></div></div>
+   <div class="fc fc2" data-d="-16"><div class="floaty" style="display:flex;gap:10px;align-items:center"><div><span class="st">★★★★★</span><small>Avaliação dos motoristas</small></div></div></div>
+   <div class="fc fc3" data-d="12"><div class="floaty" style="display:flex;gap:10px;align-items:center"><svg class="i" viewBox="0 0 24 24" style="color:var(--brand-ink)"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg><div>Trajeto compartilhado<small>Ana acompanha ao vivo</small></div></div></div>
   </div>
  </div>
 </section>
@@ -284,6 +352,22 @@ footer a:hover{color:var(--brand-ink)}
   <div class="stat"><b>0</b><span>acidentes em um ano de operação</span></div>
  </div>
  <div class="wrap"><p>Em pouco mais de um ano de Street Car.</p></div>
+</section>
+
+<section class="route" id="como-funciona" aria-label="Como funciona">
+ <div class="wrap">
+  <div class="reveal"><div class="stripe"></div><h2>Como funciona <em>uma corrida.</em></h2><p class="lead">Role a página e acompanhe o carro do pedido até a sua porta.</p></div>
+  <div class="rt">
+   <svg viewBox="0 0 1200 220" aria-hidden="true">
+    <path id="road" d="M20 170 C 180 170 200 60 340 60 S 520 160 640 160 S 820 50 940 60 S 1120 150 1180 120" fill="none" stroke="var(--surface-2)" stroke-width="22" stroke-linecap="round"/>
+    <path d="M20 170 C 180 170 200 60 340 60 S 520 160 640 160 S 820 50 940 60 S 1120 150 1180 120" fill="none" stroke="var(--line-strong)" stroke-width="2" stroke-dasharray="10 14" opacity=".6"/>
+    <path id="roadOn" d="M20 170 C 180 170 200 60 340 60 S 520 160 640 160 S 820 50 940 60 S 1120 150 1180 120" fill="none" stroke="var(--brand)" stroke-width="6" stroke-linecap="round"/>
+    <g id="dots"></g>
+    <g id="car"><circle r="26" fill="var(--brand)" opacity=".2"/><rect x="-17" y="-17" width="34" height="34" rx="9" fill="var(--brand)" stroke="#f5f7fa" stroke-width="3"/><g transform="translate(-9.5 -8.5) scale(.24)"><g transform="translate(-8.57 -14) translate(10 0) skewX(-12)" fill="#fff"><polygon points="30,18 80,18 80,34 36,34 36,42 52,42 44,58 28,58 20,50 20,28"/><polygon points="70,82 20,82 20,66 64,66 64,58 48,58 56,42 72,42 80,50 80,72"/></g></g></g>
+   </svg>
+   <div class="rsteps"><div class="rs"><i>01</i><b>Peça</b><span>Escolha o destino e veja o preço antes de confirmar.</span></div><div class="rs"><i>02</i><b>Motorista a caminho</b><span>Um motorista avaliado aceita e você acompanha no mapa.</span></div><div class="rs"><i>03</i><b>Embarque seguro</b><span>Confira a placa e informe o código de embarque.</span></div><div class="rs"><i>04</i><b>Viagem monitorada</b><span>Rota ao vivo, trajeto compartilhado e SOS à mão.</span></div><div class="rs"><i>05</i><b>Chegou bem</b><span>Avalie a viagem. Quem você ama sabe que você chegou.</span></div></div>
+  </div>
+ </div>
 </section>
 
 <section id="servicos">
@@ -302,6 +386,22 @@ footer a:hover{color:var(--brand-ink)}
    <div class="feats"><div class="feat"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b>Motoristas avaliados</b><span>Todo motorista passa pela aprovação da equipe antes de dirigir.</span></div></div><div class="feat"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg></span><div><b>Rota compartilhada</b><span>Quem você escolher acompanha a viagem ao vivo.</span></div></div><div class="feat"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v4.5M12 17.5v.5"/></svg></span><div><b>Botão de emergência</b><span>SOS sempre à mão, ligado à central e aos seus contatos.</span></div></div><div class="feat"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0116 0v3"/><path d="M4 15h3v5H4zM17 15h3v5h-3z"/></svg></span><div><b>Atendimento 24 horas</b><span>Gente de verdade do outro lado, todos os dias.</span></div></div></div>
   </div>
   <div class="shot reveal"><img src="img/telas-passageiro.webp" alt="Três telas do app do passageiro: início, motorista a caminho com placa e código de embarque, e viagem com botão SOS" width="1370" height="964" loading="lazy"></div>
+ </div>
+</section>
+
+<section class="video" id="video">
+ <div class="wrap split">
+  <div class="txt reveal">
+   <div class="stripe"></div>
+   <h2>Uma corrida em <em>30 segundos.</em></h2>
+   <p class="lead">Veja como é pedir um carro na Street Car. Toque em uma etapa para pular direto para ela.</p>
+   <ul class="chap" id="chap"><li><button type="button" data-t="0"><b>0:00</b>Entrar no app</button></li><li><button type="button" data-t="3.9"><b>0:03</b>Escolher o destino</button></li><li><button type="button" data-t="7"><b>0:07</b>Ver o preço e a categoria</button></li><li><button type="button" data-t="8.9"><b>0:08</b>Motorista verificado aceita</button></li><li><button type="button" data-t="14.5"><b>0:14</b>Código de embarque e trajeto compartilhado</button></li><li><button type="button" data-t="21.7"><b>0:21</b>Viagem monitorada no mapa</button></li><li><button type="button" data-t="26.4"><b>0:26</b>Avaliar e chegar bem</button></li></ul>
+  </div>
+  <div class="vphone" id="vphone">
+   <video id="vid" src="img/corrida.mp4" poster="img/corrida-capa.jpg" muted playsinline loop preload="metadata" aria-label="Vídeo: uma corrida no app Street Car, do pedido à avaliação"></video>
+   <button class="vplay" id="vplay" aria-label="Assistir ao vídeo"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></button>
+   <div class="vbar"><i id="vbar"></i></div>
+  </div>
  </div>
 </section>
 
@@ -433,6 +533,7 @@ footer a:hover{color:var(--brand-ink)}
  </div>
 </section>
 
+<div class="marq" aria-hidden="true"><div class="mt"><span>Itupeva</span><span>Jundiaí</span><span>Cabreúva</span><span>24 horas por dia</span><span>Motoristas avaliados</span><span>Rota monitorada</span><span>Chegue bem. Sempre.</span><span>Itupeva</span><span>Jundiaí</span><span>Cabreúva</span><span>24 horas por dia</span><span>Motoristas avaliados</span><span>Rota monitorada</span><span>Chegue bem. Sempre.</span></div></div>
 <section class="cta" aria-label="Contato">
  <div class="wrap"><div class="box">
   <img src="img/outdoor.webp" alt="" width="1400" height="788">
@@ -469,6 +570,34 @@ document.getElementById('book').addEventListener('submit',e=>{e.preventDefault()
  const wa='https://wa.me/5511979511854?text='+encodeURIComponent(msg);
  res.innerHTML=`<b>${t?'Até '+esc(t):'Sua corrida'}</b><span class="muted">O app mostra o preço exato antes de você confirmar, sem surpresa. Prefere falar com a gente? Mandamos o valor pelo WhatsApp.</span><div class="row" style="margin-top:14px"><a class="btn" href="#baixar">Ver no app</a><a class="btn sec" href="${wa}" target="_blank" rel="noopener">Pedir pelo WhatsApp</a></div>`;
  res.classList.add('on')});
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
+/* contadores */
+document.querySelectorAll('.stat b').forEach(b=>{const m=b.firstChild&&b.firstChild.nodeValue;if(!m)return;const tgt=parseFloat(m.replace(/\./g,'').replace(',','.')),suf=m.replace(/[\d.,]/g,'');if(!tgt||RM)return;b.firstChild.nodeValue='0'+suf;
+ const ob=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;ob.disconnect();const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/1400),v=Math.round(tgt*(1-Math.pow(1-k,3)));b.firstChild.nodeValue=v.toLocaleString('pt-BR')+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.6});ob.observe(b)});
+/* cartões flutuantes do topo */
+const hi=document.querySelector('.heroimg'),fcs=[...document.querySelectorAll('.fc')];
+if(fine&&!RM)addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;fcs.forEach(c=>{const d=+c.dataset.d;c.style.transform=`translate(${x*d}px,${y*d}px)`})},{passive:true});
+/* rota guiada pela rolagem */
+const road=document.getElementById('road'),on=document.getElementById('roadOn'),car=document.getElementById('car'),rs=[...document.querySelectorAll('.rs')],sec=document.getElementById('como-funciona');
+const L=road.getTotalLength();on.style.strokeDasharray=L;on.style.strokeDashoffset=L;
+const marks=[.02,.27,.5,.74,.98];document.getElementById('dots').innerHTML=marks.map(k=>{const p=road.getPointAtLength(L*k);return `<circle cx="${p.x}" cy="${p.y}" r="9" fill="var(--bg)" stroke="var(--line-strong)" stroke-width="3" class="mk"/>`}).join('');
+const mk=[...document.querySelectorAll('.mk')];
+function drive(){const r=sec.getBoundingClientRect(),vh=innerHeight;let k=RM?1:(vh*.85-r.top)/(r.height*.9);k=Math.max(0,Math.min(1,k));const p=road.getPointAtLength(L*k),p2=road.getPointAtLength(Math.min(L,L*k+1));
+ car.setAttribute('transform',`translate(${p.x} ${p.y})`);on.style.strokeDashoffset=L*(1-k);
+ marks.forEach((m,i)=>{const a=k>=m-.01;rs[i].classList.toggle('on',a);mk[i].setAttribute('stroke',a?'var(--brand-ink)':'var(--line-strong)');mk[i].setAttribute('fill',a?'var(--brand)':'var(--bg)')})}
+let tk=0;addEventListener('scroll',()=>{if(!tk){tk=requestAnimationFrame(()=>{drive();tk=0})}},{passive:true});addEventListener('resize',drive);drive();
+/* vídeo com capítulos */
+const vid=document.getElementById('vid'),vp=document.getElementById('vphone'),vbar=document.getElementById('vbar'),chs=[...document.querySelectorAll('#chap button')];
+const play=()=>{vid.play().then(()=>vp.classList.add('playing')).catch(()=>{})};
+document.getElementById('vplay').addEventListener('click',play);
+vid.addEventListener('click',()=>{if(vid.paused)play();else{vid.pause();vp.classList.remove('playing')}});
+vid.addEventListener('timeupdate',()=>{const t=vid.currentTime;vbar.style.width=(t/(vid.duration||30.7)*100)+'%';let cur=0;chs.forEach((c,i)=>{if(t>=+c.dataset.t)cur=i});chs.forEach((c,i)=>c.classList.toggle('on',i===cur))});
+chs.forEach(c=>c.addEventListener('click',()=>{vid.currentTime=+c.dataset.t;play()}));
+if(!RM&&'IntersectionObserver' in window){const vo=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)play();else if(!vid.paused){vid.pause();vp.classList.remove('playing')}}),{threshold:.5});vo.observe(vp)}
+/* cartões que reagem ao mouse */
+if(fine&&!RM)document.querySelectorAll('.svc,.val').forEach(c=>{const ic=c.querySelector('.ic');
+ c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');c.style.transform=`perspective(800px) rotateX(${(.5-y)*6}deg) rotateY(${(x-.5)*8}deg)`;if(ic)ic.style.transform=`translate(${(x-.5)*14}px,${(y-.5)*14}px)`});
+ c.addEventListener('pointerleave',()=>{c.style.transform='';if(ic)ic.style.transform=''})});
 const pf=document.getElementById('pform');let ptype='Motorista parceiro';
 pf.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{pf.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));ptype=b.dataset.t;document.getElementById('empWrap').hidden=ptype==='Motorista parceiro'}));
 pf.addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();const err=document.getElementById('perr');
