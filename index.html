@@ -185,7 +185,7 @@ nav.main a.on{color:var(--ink)}
 .mv .box{padding:28px}
 .mv small{display:block;font-size:13px;font-weight:600;color:var(--brand-ink);margin-bottom:10px}
 .mv p{font:600 20px/1.4 var(--fd);letter-spacing:-.01em}
-.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 40px;margin-top:56px}
+.vals-old{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 40px;margin-top:56px}
 .vals h3{font-size:17px}
 .vals p{font-size:15px;color:var(--muted);margin-top:6px}
 .cities{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
@@ -324,6 +324,50 @@ header.up{transform:translateY(-100%)}
 /* toques: cartões respondem ao passar o mouse */
 @media(hover:hover){.cat,.pt,.feat,.store{will-change:auto}.store:hover{transform:translateY(-3px)}}
 
+
+/* inspirado na referência: imagens que se revelam, títulos com máscara, lista de valores, número grande */
+.imr{clip-path:inset(8% 6% 8% 6% round 20px);transition:clip-path 1.2s var(--ease)}
+.imr.in{clip-path:inset(0 0 0 0 round 20px)}
+.imr img{transform:translate3d(0,var(--py,0px),0) scale(var(--sc,1.08));transition:transform 1.2s var(--ease)}
+.imr:not(.in) img{--sc:1.22}
+.phone.imr,.phone.imr.in{clip-path:inset(0 0 0 0 round 22px)}
+.phone.imr:not(.in){clip-path:inset(12% 0 12% 0 round 22px)}
+.phone.imr img{--sc:1}
+.phone.imr:not(.in) img{--sc:1.12}
+.hm{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.hm>span{display:block;transform:translateY(105%);transition:transform .9s var(--ease) .05s}
+.rv.in .hm>span,.hm.in>span{transform:none}
+.big{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:56px;padding:40px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bn b{display:block;font:700 clamp(72px,10vw,140px)/.9 var(--fd);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.bn>span{display:block;color:var(--muted);font-size:15px;margin-top:8px}
+.big p{font:500 clamp(18px,1.8vw,24px)/1.45 var(--fs);max-width:40ch}
+.capsw{margin-top:56px}
+.caph{font-size:15px;font-weight:600;color:var(--muted);margin-bottom:12px}
+.caps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.cap{border-bottom:1px solid var(--line);position:relative}
+.cap::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--ease)}
+.cap:hover::after,.cap.open::after{transform:scaleX(1)}
+.cap button{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;background:none;border:0;padding:22px 0;text-align:left;cursor:pointer}
+.cn{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ct{font:600 clamp(20px,2.2vw,28px)/1.2 var(--fd);letter-spacing:-.02em;transition:transform .45s var(--ease)}
+.cap:hover .ct,.cap.open .ct{transform:translateX(10px)}
+.cpl{position:relative;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-strong);transition:transform .45s var(--ease),border-color .2s}
+.cpl::before,.cpl::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;margin:-.75px 0 0 -6px;background:currentColor;transition:transform .35s var(--ease)}
+.cpl::after{transform:rotate(90deg)}
+.cap:hover .cpl{border-color:var(--ink)}
+.cap.open .cpl{transform:rotate(180deg);border-color:var(--ink)}
+.cap.open .cpl::after{transform:rotate(0)}
+.cb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.cb>div{overflow:hidden}
+.cb p{color:var(--muted);padding:0 48px 22px 60px;max-width:70ch}
+.cap.open .cb{grid-template-rows:1fr}
+@media(max-width:760px){.big{grid-template-columns:minmax(0,1fr);gap:12px}.cap button{grid-template-columns:32px minmax(0,1fr) auto}.cb p{padding:0 8px 20px 44px}}
+/* formulário com linhas, como na referência */
+.pform .fld input,.pform .fld textarea{border:0;border-bottom:1px solid var(--line-strong);border-radius:0;background:transparent;padding:10px 0;transition:border-color .2s}
+.pform .fld input:focus,.pform .fld textarea:focus{border-color:var(--ink)}
+.pform .fld.bad input{border-color:var(--danger)}
+.pform .fld{margin-bottom:18px}
+
 /* entrada suave */
 .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -359,7 +403,7 @@ header.up{transform:translateY(-100%)}
    </form>
    <p class="hmore"><a class="tlink" href="app.html" target="_blank" rel="noopener">Ver o app funcionando <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
   </div>
-  <div class="hphoto"><img src="img/carro.webp" alt="Sedã preto com o logo Street Car na porta, numa avenida à noite" width="1145" height="941" fetchpriority="high"></div>
+  <div class="hphoto imr"><img src="img/carro.webp" alt="Sedã preto com o logo Street Car na porta, numa avenida à noite" width="1145" height="941" fetchpriority="high"></div>
  </div>
 </section>
 
@@ -402,7 +446,7 @@ header.up{transform:translateY(-100%)}
     <li><button class="hstep" role="tab" aria-selected="false" aria-controls="hphone" data-i="2"><span class="n">3</span><span><b>Confira o motorista</b><span>Nome, carro, placa e o código de embarque. A viagem só começa com ele.</span></span><i class="bar"><i></i></i></button></li>
     <li><button class="hstep" role="tab" aria-selected="false" aria-controls="hphone" data-i="3"><span class="n">4</span><span><b>Chegue bem</b><span>Avalie a viagem. Quem você ama sabe que você chegou.</span></span><i class="bar"><i></i></i></button></li>
    </ol>
-   <div class="sphone" id="hphone" role="tabpanel"><div class="phone">
+   <div class="sphone" id="hphone" role="tabpanel"><div class="phone imr">
     <img class="on" src="img/app/p-home.webp" alt="Tela inicial do app: para onde vamos, com busca de destino e locais salvos" width="600" height="1298" loading="lazy">
     <img src="img/app/p-choose.webp" alt="Tela de escolha da viagem com os preços de Street, Executivo e Street Elas" width="600" height="1298" loading="lazy">
     <img src="img/app/p-come.webp" alt="Tela com o motorista a caminho, placa RTA 4E21 e código de embarque 0731" width="600" height="1298" loading="lazy">
@@ -424,7 +468,7 @@ header.up{transform:translateY(-100%)}
     <button class="feat" role="tab" aria-selected="false" aria-controls="sphone" data-i="3"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0116 0v3"/><path d="M4 15h3v5H4zM17 15h3v5h-3z"/></svg><span><b>Central 24 horas</b><span>Gravação de áudio, rota monitorada e atendimento humano todos os dias.</span></span></button>
    </div>
   </div>
-  <div class="sphone rv" id="sphone" role="tabpanel"><div class="phone">
+  <div class="sphone rv" id="sphone" role="tabpanel"><div class="phone imr">
    <img class="on" src="img/app/p-come.webp" alt="Tela do app: motorista Rafael M., placa RTA 4E21, identidade e CNH verificadas hoje e código de embarque 0731" width="600" height="1298" loading="lazy">
    <img src="img/app/p-share.webp" alt="Tela do app para compartilhar o trajeto com contatos" width="600" height="1298" loading="lazy">
    <img src="img/app/p-sos.webp" alt="Tela do SOS: acionar a central, ligar para a polícia e enviar localização aos contatos" width="600" height="1298" loading="lazy">
@@ -435,7 +479,7 @@ header.up{transform:translateY(-100%)}
 
 <section id="dirigir">
  <div class="wrap dgrid">
-  <div class="dph rv"><img src="img/motorista.webp" alt="Motorista parceiro sorrindo, de polo azul-marinho com o logo Street Car, ao lado do carro" width="1122" height="1402" loading="lazy"></div>
+  <div class="dph rv imr"><img src="img/motorista.webp" alt="Motorista parceiro sorrindo, de polo azul-marinho com o logo Street Car, ao lado do carro" width="1122" height="1402" loading="lazy"></div>
   <div class="rv">
    <h2>Dirija com a Street Car</h2>
    <p class="lead">A Street Car foi fundada por motoristas. O motorista ganha mais, e a corrida não fica mais cara para quem viaja.</p>
@@ -472,14 +516,11 @@ header.up{transform:translateY(-100%)}
    <div class="box"><small>Missão</small><p>Levar cada pessoa ao seu destino com segurança, conforto e respeito: em cada corrida, a qualquer hora.</p></div>
    <div class="box"><small>Visão</small><p>Ser o jeito mais confiável de se mover nas cidades brasileiras.</p></div>
   </div>
-  <div class="vals rv">
-   <div><h3>Segurança vem primeiro</h3><p>Nenhuma meta passa na frente dela.</p></div>
-   <div><h3>Respeito em cada corrida</h3><p>Passageiro e motorista tratados com a mesma dignidade.</p></div>
-   <div><h3>Preço e rota às claras</h3><p>Você vê o valor antes de pedir e o caminho durante a viagem.</p></div>
-   <div><h3>Excelência no detalhe</h3><p>Carro limpo, motorista atencioso e app que responde rápido.</p></div>
-   <div><h3>Mover a cidade junto</h3><p>Crescemos com os motoristas e com os bairros por onde passamos.</p></div>
-   <div><h3>Integridade sempre</h3><p>Fazemos o certo mesmo quando ninguém está olhando.</p></div>
+  <div class="big rv">
+   <div class="bn"><b><span data-to="24">24</span>h</b><span>todos os dias</span></div>
+   <p>Atendimento humano e rota monitorada a qualquer hora. Começamos em Itupeva, em setembro de 2025, e hoje atendemos também Jundiaí e Cabreúva.</p>
   </div>
+  <div class="capsw rv"><h3 class="caph">Nossos valores</h3><ul class="caps"><li class="cap"><button type="button" aria-expanded="false" aria-controls="cv0" id="ch0"><span class="cn">01</span><span class="ct">Segurança vem primeiro</span><span class="cpl" aria-hidden="true"></span></button><div class="cb" id="cv0" role="region" aria-labelledby="ch0"><div><p>Nenhuma meta passa na frente dela. Motoristas avaliados, rota compartilhável e ajuda sempre à mão.</p></div></div></li><li class="cap"><button type="button" aria-expanded="false" aria-controls="cv1" id="ch1"><span class="cn">02</span><span class="ct">Respeito em cada corrida</span><span class="cpl" aria-hidden="true"></span></button><div class="cb" id="cv1" role="region" aria-labelledby="ch1"><div><p>Passageiro e motorista são tratados com a mesma dignidade. Ninguém é só um número.</p></div></div></li><li class="cap"><button type="button" aria-expanded="false" aria-controls="cv2" id="ch2"><span class="cn">03</span><span class="ct">Preço e rota às claras</span><span class="cpl" aria-hidden="true"></span></button><div class="cb" id="cv2" role="region" aria-labelledby="ch2"><div><p>Você vê o valor antes de pedir e o caminho durante a viagem. Sem surpresas.</p></div></div></li><li class="cap"><button type="button" aria-expanded="false" aria-controls="cv3" id="ch3"><span class="cn">04</span><span class="ct">Excelência no detalhe</span><span class="cpl" aria-hidden="true"></span></button><div class="cb" id="cv3" role="region" aria-labelledby="ch3"><div><p>Carro limpo, motorista atencioso e app que responde rápido.</p></div></div></li><li class="cap"><button type="button" aria-expanded="false" aria-controls="cv4" id="ch4"><span class="cn">05</span><span class="ct">Mover a cidade junto</span><span class="cpl" aria-hidden="true"></span></button><div class="cb" id="cv4" role="region" aria-labelledby="ch4"><div><p>Crescemos com os motoristas parceiros e com os bairros por onde passamos.</p></div></div></li><li class="cap"><button type="button" aria-expanded="false" aria-controls="cv5" id="ch5"><span class="cn">06</span><span class="ct">Integridade sempre</span><span class="cpl" aria-hidden="true"></span></button><div class="cb" id="cv5" role="region" aria-labelledby="ch5"><div><p>Fazemos o certo mesmo quando ninguém está olhando.</p></div></div></li></ul></div>
   <div class="cities rv"><span>Onde estamos</span><b>Itupeva</b><b>Jundiaí</b><b>Cabreúva</b><span>· todos os dias, 24 horas</span></div>
  </div>
 </section>
@@ -629,6 +670,22 @@ fqi.addEventListener('input',()=>{const v=norm(fqi.value.trim());let n=0;qs.forE
 const ua=navigator.userAgent,os=/iPhone|iPad|iPod/i.test(ua)?'ios':/Android/i.test(ua)?'android':'';
 if(os){const s=$(`.store[data-os=${os}]`);if(s){s.classList.add('you');s.insertAdjacentHTML('afterbegin','<span class="yt">Seu celular</span>')}}
 
+
+/* imagens que se revelam e se movem devagar com a rolagem */
+const imgs=$$('.imr');
+if(RM)imgs.forEach(e=>e.classList.add('in'));
+else{const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.25});imgs.forEach(e=>io.observe(e));
+ let tk=0;const par=()=>{tk=0;const H=innerHeight;imgs.forEach(e=>{if(e.classList.contains('phone'))return;const r=e.getBoundingClientRect();if(r.bottom<0||r.top>H)return;const d=(r.top+r.height/2-H/2)/H;e.querySelector('img').style.setProperty('--py',(d*-28).toFixed(1)+'px')})};
+ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(par)},{passive:true});par()}
+
+/* títulos sobem de uma máscara */
+$$('h2').forEach(h=>{if(h.querySelector('.hm'))return;const o=document.createElement('span');o.className='hm';const i=document.createElement('span');while(h.firstChild)i.appendChild(h.firstChild);o.appendChild(i);h.appendChild(o);if(RM||!h.closest('.rv'))o.classList.add('in')});
+
+/* número grande conta até 24 */
+const bnum=$('.bn [data-to]');if(bnum&&!RM){bnum.textContent='0';new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();const t0=performance.now(),st=n=>{const q=Math.min(1,(n-t0)/1200),e=1-Math.pow(1-q,3);bnum.textContent=Math.round(24*e);if(q<1)requestAnimationFrame(st)};requestAnimationFrame(st)}},{threshold:.6}).observe(bnum)}
+
+/* valores: lista que abre */
+$$('.cap').forEach(c=>c.querySelector('button').addEventListener('click',()=>{const o=!c.classList.contains('open');$$('.cap').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});if(o){c.classList.add('open');c.querySelector('button').setAttribute('aria-expanded','true')}}));
 /* parceiros */
 const pf=$('#pform');let ptype='Motorista parceiro';
 $$('.pt').forEach(b=>b.addEventListener('click',()=>{$$('.pt').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.setAttribute('aria-checked',x===b)});ptype=b.dataset.t;$('#ptype').textContent=ptype;$('#empWrap').hidden=ptype==='Motorista parceiro'}));
