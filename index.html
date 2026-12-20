@@ -594,6 +594,95 @@ footer a:hover{opacity:1;color:var(--brand-ink)}
 .rv.l{transform:translateX(-50px)}.rv.r{transform:translateX(50px)}.rv.s{transform:scale(.92)}
 .rv.in{opacity:1;transform:none}
 .wm .a{fill:var(--brand-ink)}.wm .b{fill:var(--brand)}
+/* ===== camada 2: interações inspiradas na referência ===== */
+/* esferas 3D ao fundo */
+main,footer{position:relative;z-index:1;overflow-x:clip}
+.orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;left:0;top:0;width:var(--s);height:var(--s);border-radius:50%;will-change:transform;opacity:var(--o,.75);filter:blur(var(--b,0px));
+background:radial-gradient(circle at 34% 30%,rgba(140,175,255,.22),transparent 34%),radial-gradient(circle at 72% 78%,rgba(31,91,255,.55),transparent 42%),radial-gradient(circle at 42% 40%,#18223f 0%,#0b1122 55%,#05070d 100%);
+box-shadow:inset calc(var(--s)*-.05) calc(var(--s)*-.07) calc(var(--s)*.08) calc(var(--s)*-.03) rgba(110,155,255,.95),inset calc(var(--s)*.04) calc(var(--s)*.05) calc(var(--s)*.12) rgba(255,255,255,.05),0 0 calc(var(--s)*.4) rgba(31,91,255,.12)}
+.orb::after{content:"";position:absolute;inset:18% 26% 52% 20%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.18),transparent);filter:blur(4px)}
+.hero,.stats{background:transparent}
+
+/* cursor */
+.cc,.cc *{cursor:none!important}
+.cc input,.cc textarea{cursor:text!important}
+.cc select{cursor:pointer!important}
+.cur,.cring{position:fixed;left:0;top:0;z-index:200;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .3s}
+.cur{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--brand-ink)}
+.cring{width:44px;height:44px;margin:-22px 0 0 -22px;border:1.5px solid rgba(110,155,255,.7);display:grid;place-items:center;font:600 11px/1 var(--fs);letter-spacing:.08em;text-transform:uppercase;color:#fff;transition:opacity .3s,width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .3s,border-color .3s}
+.cring span{opacity:0;transition:opacity .2s}
+.cshow .cur,.cshow .cring{opacity:1}
+.chov .cring{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(31,91,255,.14);border-color:var(--brand-ink)}
+.chov .cur{opacity:0}
+.clab .cring{width:92px;height:92px;margin:-46px 0 0 -46px;background:var(--brand);border-color:var(--brand)}
+.clab .cring span{opacity:1}
+.clab .cur{opacity:0}
+.ctext .cring,.ctext .cur{opacity:0}
+
+/* títulos surgem palavra a palavra */
+.sl{opacity:1!important;transform:none!important}
+.sl .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.sl .w>span{display:inline-block;transform:translateY(108%) rotate(4deg);transform-origin:0 100%;transition:transform 1.05s var(--ease);transition-delay:calc(var(--d,0s) + var(--wi,0) * 55ms)}
+.sl.in .w>span{transform:none}
+
+/* imagens que se revelam */
+.imr{clip-path:inset(14% 10% 14% 10% round 28px);transition:clip-path 1.3s var(--ease)}
+.imr img{transition:transform 1.6s var(--ease)!important}
+.imr:not(.in) img{transform:scale(1.28)!important}
+.imr.in{clip-path:inset(0 0 0 0 round 22px)}
+
+/* botões magnéticos */
+.mag{transition:translate .5s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease),background .25s,border-color .25s,color .25s}
+
+/* categorias */
+.cats{overflow:hidden}
+.cgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px);align-items:start}
+.chead{position:sticky;top:calc(var(--hh) + 32px)}
+.ccount{display:flex;align-items:baseline;gap:10px;margin-top:40px;font-family:var(--fd)}
+.ccount b{font-size:clamp(56px,7vw,110px);line-height:1;letter-spacing:-.05em;color:var(--ink);min-width:2ch}
+.ccount span{color:var(--muted);font-size:18px}
+.clist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.crow{border-bottom:1px solid var(--line);position:relative}
+.crow::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--brand-ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .8s var(--ease)}
+.crow:hover::after,.crow.open::after{transform:scaleX(1)}
+.chd{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;padding:26px 4px;background:none;border:0;text-align:left;cursor:pointer;color:var(--ink)}
+.cn{font:600 13px var(--fs);color:var(--muted);letter-spacing:.08em;transition:color .3s}
+.ct{display:flex;flex-direction:column;gap:4px;transition:transform .6s var(--ease)}
+.ct b{font:700 clamp(26px,3.2vw,44px)/1.05 var(--fd);letter-spacing:-.03em;transition:color .3s}
+.ct small{font-size:14px;color:var(--muted)}
+.cpl{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);transition:transform .6s var(--ease),background .3s,border-color .3s}
+.cpl::before,.cpl::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;background:currentColor;border-radius:2px;transition:transform .5s var(--ease)}
+.cpl::after{transform:rotate(90deg)}
+.crow:hover .ct,.crow.open .ct{transform:translateX(14px)}
+.crow:hover .cn,.crow.open .cn{color:var(--brand-ink)}
+.crow:hover .cpl{border-color:var(--brand-ink);transform:rotate(90deg)}
+.crow.open .cpl{background:var(--brand);border-color:var(--brand);transform:rotate(180deg)}
+.crow.open .cpl::after{transform:rotate(0)}
+.crow.open .ct b{color:var(--brand-ink)}
+.cbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.cbody>div{overflow:hidden}
+.crow.open .cbody{grid-template-rows:1fr}
+.cin{display:flex;gap:20px;align-items:flex-start;padding:0 4px 28px 72px}
+.cin p{color:var(--muted);max-width:46ch;margin-bottom:18px}
+.cth{display:none;width:120px;border-radius:14px;object-fit:cover;flex:none;border:1px solid var(--line)}
+.cth.wide{aspect-ratio:16/10}.cth.tall{aspect-ratio:4/5}.cth.app{aspect-ratio:3/4;object-position:top}
+.cprev{position:fixed;left:0;top:0;z-index:30;width:300px;border-radius:22px;overflow:hidden;pointer-events:none;opacity:0;transform:translate3d(-9999px,0,0);box-shadow:0 40px 80px -30px rgba(0,0,0,.9);border:1px solid var(--line);transition:opacity .35s,width .4s var(--ease),height .4s var(--ease);background:var(--surface)}
+.cprev.on{opacity:1}
+.cprev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.15);transition:opacity .45s,transform .9s var(--ease)}
+.cprev img.on{opacity:1;transform:none}
+.cprev img.app{object-position:top}
+@media(max-width:900px){
+ .cgrid{grid-template-columns:minmax(0,1fr)}
+ .chead{position:static}
+ .ccount{display:none}
+ .cprev{display:none}
+ .cth{display:block}
+ .cin{padding:0 4px 24px 4px}
+ .chd{grid-template-columns:36px minmax(0,1fr) auto;padding:22px 2px}
+ .crow:hover .ct{transform:none}.crow.open .ct{transform:translateX(6px)}
+}
+@media(prefers-reduced-motion:reduce){.sl .w>span{transform:none}.imr,.imr.in{clip-path:none}.imr:not(.in) img{transform:none!important}.orbs{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.hero h1 .w>span{transform:none}}
 </style>
 </head>
@@ -727,6 +816,27 @@ footer a:hover{opacity:1;color:var(--brand-ink)}
    </div>
   </div>
  </div>
+</section>
+
+<section class="cats" id="categorias">
+ <div class="wrap">
+  <div class="cgrid">
+   <div class="chead">
+    <div class="eyebrow rv">Categorias</div>
+    <h2 class="rv" style="--d:.05s">Uma corrida <em>para cada momento.</em></h2>
+    <p class="lead rv" style="--d:.1s">Passe o mouse ou toque numa categoria para ver como ela funciona.</p>
+    <div class="ccount rv" style="--d:.15s" aria-hidden="true"><b id="cnum">01</b><span>/ 06</span></div>
+   </div>
+   <ul class="clist" id="clist"><li class="crow rv" style="--d:0.00s" data-img="img/marca/mockup-carro.webp" data-shape="wide"><button class="chd" type="button" aria-expanded="false" aria-controls="cb0" id="ch0"><span class="cn">01</span><span class="ct"><b>Street</b><small>Sedã · 4 lugares</small></span><span class="cpl" aria-hidden="true"></span></button><div class="cbody" id="cb0" role="region" aria-labelledby="ch0"><div><div class="cin"><img class="cth wide" src="img/marca/mockup-carro.webp" alt="" width="320" height="200" loading="lazy"><div><p>A corrida do dia a dia, com motorista verificado, rota ao vivo e código de embarque.</p><button class="btn sm" type="button" data-act="sim" data-arg="street">Simular Street <svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div></div></div></li>
+<li class="crow rv" style="--d:0.06s" data-img="img/carro.webp" data-shape="wide"><button class="chd" type="button" aria-expanded="false" aria-controls="cb1" id="ch1"><span class="cn">02</span><span class="ct"><b>Executivo</b><small>Sedã premium · água e carregador</small></span><span class="cpl" aria-hidden="true"></span></button><div class="cbody" id="cb1" role="region" aria-labelledby="ch1"><div><div class="cin"><img class="cth wide" src="img/carro.webp" alt="" width="320" height="200" loading="lazy"><div><p>Mais conforto para reuniões, aeroporto e viagens longas, com os mesmos recursos de segurança.</p><button class="btn sm" type="button" data-act="sim" data-arg="exec">Simular Executivo <svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div></div></div></li>
+<li class="crow rv" style="--d:0.12s" data-img="img/marca/post-passageira.webp" data-shape="tall"><button class="chd" type="button" aria-expanded="false" aria-controls="cb2" id="ch2"><span class="cn">03</span><span class="ct"><b>Street Elas</b><small>Motoristas mulheres para passageiras</small></span><span class="cpl" aria-hidden="true"></span></button><div class="cbody" id="cb2" role="region" aria-labelledby="ch2"><div><div class="cin"><img class="cth tall" src="img/marca/post-passageira.webp" alt="" width="320" height="200" loading="lazy"><div><p>Motoristas mulheres para passageiras, com rota ao vivo, SOS e central 24 horas.</p><button class="btn sm" type="button" data-act="sim" data-arg="elas">Simular Street Elas <svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div></div></div></li>
+<li class="crow rv" style="--d:0.18s" data-img="img/app/p-home.webp" data-shape="app"><button class="chd" type="button" aria-expanded="false" aria-controls="cb3" id="ch3"><span class="cn">04</span><span class="ct"><b>Com pet</b><small>Seu pet viaja junto</small></span><span class="cpl" aria-hidden="true"></span></button><div class="cbody" id="cb3" role="region" aria-labelledby="ch3"><div><div class="cin"><img class="cth app" src="img/app/p-home.webp" alt="" width="320" height="200" loading="lazy"><div><p>Seu pet viaja junto. Avise o motorista pelo chat do app.</p><button class="btn sm" type="button" data-act="req" data-arg="2">Pedir com pet <svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div></div></div></li>
+<li class="crow rv" style="--d:0.24s" data-img="img/app/p-choose.webp" data-shape="app"><button class="chd" type="button" aria-expanded="false" aria-controls="cb4" id="ch4"><span class="cn">05</span><span class="ct"><b>Agendada</b><small>Dia e hora marcados</small></span><span class="cpl" aria-hidden="true"></span></button><div class="cbody" id="cb4" role="region" aria-labelledby="ch4"><div><div class="cin"><img class="cth app" src="img/app/p-choose.webp" alt="" width="320" height="200" loading="lazy"><div><p>Você escolhe o dia e a hora no app.</p><button class="btn sm" type="button" data-act="req" data-arg="1">Agendar corrida <svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div></div></div></li>
+<li class="crow rv" style="--d:0.30s" data-img="img/marca/mockup-uniforme.webp" data-shape="tall"><button class="chd" type="button" aria-expanded="false" aria-controls="cb5" id="ch5"><span class="cn">06</span><span class="ct"><b>Empresas</b><small>Para a sua equipe e seus clientes</small></span><span class="cpl" aria-hidden="true"></span></button><div class="cbody" id="cb5" role="region" aria-labelledby="ch5"><div><div class="cin"><img class="cth tall" src="img/marca/mockup-uniforme.webp" alt="" width="320" height="200" loading="lazy"><div><p>Corridas para a sua equipe e seus clientes, com atendimento próximo.</p><button class="btn sm" type="button" data-act="pt" data-arg="Empresa parceira">Ser empresa parceira <svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div></div></div></li>
+</ul>
+  </div>
+ </div>
+ <div class="cprev" id="cprev" aria-hidden="true"></div>
 </section>
 
 <section class="how" id="seguranca">
@@ -1200,6 +1310,76 @@ chs.forEach(b=>b.addEventListener('click',()=>{vid.currentTime=+b.dataset.t;vid.
 addEventListener('resize',()=>{setR(rMode);movePill(active);const i=dtb.findIndex(b=>b.getAttribute('aria-selected')==='true');if(i>=0){dknob.style.width=dtb[i].offsetWidth+'px';dknob.style.transform=`translateX(${dtb[i].offsetLeft-6}px)`}});
 document.fonts&&document.fonts.ready.then(()=>{setR(rMode);const i=dtb.findIndex(b=>b.getAttribute('aria-selected')==='true');if(i>=0){dknob.style.width=dtb[i].offsetWidth+'px';dknob.style.transform=`translateX(${dtb[i].offsetLeft-6}px)`}});
 setR(0);onScroll();
+
+{
+/* ===== camada 2 ===== */
+/* títulos surgem palavra a palavra */
+$$('h2.rv').forEach(h=>{h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' ').trim());let wi=0,lastW=null;
+ const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(' '));return}if(/^[,.;:!?…]+$/.test(p)&&lastW){const q=document.createElement('span');q.style.color='var(--ink)';q.textContent=p;lastW.firstChild.appendChild(q);return}const w=document.createElement('span');w.className='w';w.setAttribute('aria-hidden','true');const s=document.createElement('span');s.style.setProperty('--wi',wi++);s.textContent=p;w.appendChild(s);f.appendChild(w);lastW=w});c.replaceWith(f)}else if(c.nodeType===1&&!c.classList.contains('w'))walk(c)})};
+ walk(h);h.classList.add('sl')});
+
+/* imagens que se revelam */
+const imo='IntersectionObserver' in window&&!RM?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');imo.unobserve(x.target)}}),{threshold:.2}):null;
+$$('.dph,.gi button,.amap,.hphoto').forEach(el=>{if(el.classList.contains('hphoto'))return;el.classList.add('imr');imo?imo.observe(el):el.classList.add('in')});
+
+/* esferas 3D */
+const orbs=document.createElement('div');orbs.className='orbs';orbs.setAttribute('aria-hidden','true');document.body.prepend(orbs);
+const small=()=>innerWidth<760;
+const OD=[[.42,0.78,.3,520,22,.55],[.18,0.12,.55,240,8,.8],[.95,0.35,.85,130,0,.95],[.08,0.62,1.1,80,0,.95],[.7,0.05,.45,300,14,.6],[.55,0.5,1.35,54,1,1],[.88,0.9,.7,180,4,.85]];
+const orbEls=OD.map(o=>{const e=document.createElement('i');e.className='orb';e.style.setProperty('--s',o[3]+'px');e.style.setProperty('--b',o[4]+'px');e.style.setProperty('--o',o[5]);orbs.appendChild(e);return e});
+let mx=0,my=0,smx=0,smy=0,ot=0;
+function orbFrame(t){const W=innerWidth,H=innerHeight,y=scrollY,k=small()?.55:1;smx+=(mx-smx)*.05;smy+=(my-smy)*.05;
+ OD.forEach((o,i)=>{const s=o[3]*k,span=H+s*2,raw=o[1]*span-y*o[2]*.35+Math.sin(t/2600+i*1.7)*14,py=((raw%span)+span)%span-s,px=o[0]*W-s/2+Math.cos(t/3100+i)*12-smx*o[2]*28;
+  orbEls[i].style.transform=`translate3d(${px.toFixed(1)}px,${(py-smy*o[2]*22).toFixed(1)}px,0) scale(${k})`;orbEls[i].style.transformOrigin='0 0'});
+ ot=requestAnimationFrame(orbFrame)}
+if(!RM){ot=requestAnimationFrame(orbFrame);document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(ot);else ot=requestAnimationFrame(orbFrame)})}
+if(small())orbEls.slice(5).forEach(e=>e.remove());
+
+/* cursor e botões magnéticos (só com mouse) */
+if(FINE&&!RM){
+ const cur=document.createElement('div'),cr=document.createElement('div');cur.className='cur';cr.className='cring';cr.innerHTML='<span></span>';document.body.append(cur,cr);document.documentElement.classList.add('cc');
+ const lab=cr.firstChild,de=document.documentElement;let cx=-100,cy=-100,rx=-100,ry=-100;
+ addEventListener('mousemove',e=>{cx=e.clientX;cy=e.clientY;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;de.classList.add('cshow');
+  const t=e.target.closest('input,textarea,iframe,[data-cur],a,button,select,label,[role=tab],.gtrack,.smap');
+  de.classList.remove('chov','clab','ctext');
+  if(!t)return;
+  if(t.matches('input,textarea,iframe'))de.classList.add('ctext');
+  else if(t.matches('[data-cur]')){lab.textContent=t.dataset.cur;de.classList.add('clab')}
+  else if(t.matches('.gtrack')){lab.textContent='Arraste';de.classList.add('clab')}
+  else de.classList.add('chov')},{passive:true});
+ document.addEventListener('mouseout',e=>{if(!e.relatedTarget)de.classList.remove('cshow')});
+ $$('iframe').forEach(f=>f.addEventListener('mouseenter',()=>de.classList.remove('cshow')));
+ (function loop(){rx+=(cx-rx)*.18;ry+=(cy-ry)*.18;cur.style.transform=`translate3d(${cx}px,${cy}px,0)`;cr.style.transform=`translate3d(${rx}px,${ry}px,0)`;requestAnimationFrame(loop)})();
+ $$('.gi button').forEach(b=>b.dataset.cur='Ampliar');
+ $$('.btn,.burger,.totop,#gprev,#gnext,.lbx').forEach(b=>{b.classList.add('mag');
+  b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;b.style.translate=`${(dx*.22).toFixed(1)}px ${(dy*.3).toFixed(1)}px`});
+  b.addEventListener('mouseleave',()=>{b.style.translate=''})});
+}else if(!RM){addEventListener('deviceorientation',e=>{if(e.gamma==null)return;mx=Math.max(-.5,Math.min(.5,e.gamma/60));my=Math.max(-.5,Math.min(.5,(e.beta-45)/60))},{passive:true})}
+
+/* categorias: lista com prévia que segue o mouse */
+const crows=$$('.crow'),cprev=$('#cprev'),cnum=$('#cnum');
+if(crows.length){
+ crows.forEach(r=>{const im=document.createElement('img');im.src=r.dataset.img;im.alt='';im.loading='lazy';if(r.dataset.shape==='app')im.className='app';cprev.appendChild(im);r._im=im});
+ const SH={wide:[340,212],tall:[260,325],app:[240,320]};
+ let px=0,py=0,tx=0,ty=0,pon=false,praf=0;
+ const pl=()=>{px+=(tx-px)*.14;py+=(ty-py)*.14;cprev.style.transform=`translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0) rotate(${((tx-px)*.03).toFixed(2)}deg)`;praf=pon||Math.abs(tx-px)>.5?requestAnimationFrame(pl):0};
+ const show=r=>{crows.forEach(o=>o._im.classList.toggle('on',o===r));const s=SH[r.dataset.shape];cprev.style.width=s[0]+'px';cprev.style.height=s[1]+'px';cnum.textContent=String(crows.indexOf(r)+1).padStart(2,'0')};
+ if(FINE){
+  crows.forEach(r=>{r.addEventListener('mouseenter',e=>{show(r);if(!pon){const s=SH[r.dataset.shape];px=tx=e.clientX-s[0]/2;py=ty=e.clientY-s[1]/2}pon=true;cprev.classList.toggle('on',!r.classList.contains('open'));if(!praf)praf=requestAnimationFrame(pl)});
+   r.addEventListener('mousemove',e=>{const s=SH[r.dataset.shape];tx=e.clientX+28;ty=e.clientY-s[1]/2});
+   r.querySelector('.chd').dataset.cur='Abrir'});
+  $('#clist').addEventListener('mouseleave',()=>{pon=false;cprev.classList.remove('on')});
+ }
+ crows.forEach(r=>{const h=r.querySelector('.chd');h.addEventListener('click',()=>{const op=!r.classList.contains('open');crows.forEach(o=>{o.classList.remove('open');o.querySelector('.chd').setAttribute('aria-expanded','false')});if(op){r.classList.add('open');h.setAttribute('aria-expanded','true');h.dataset.cur='Fechar'}else h.dataset.cur='Abrir';cnum.textContent=String(crows.indexOf(r)+1).padStart(2,'0');if(FINE){de2();cprev.classList.toggle('on',pon&&!r.classList.contains('open'))}})});
+ function de2(){document.documentElement.classList.remove('clab','chov')}
+ const go=id=>$(id).scrollIntoView({behavior:RM?'auto':'smooth'});
+ $$('.cin [data-act]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.act,v=b.dataset.arg;
+  if(a==='sim'){const c=$(`.cat[data-c="${v}"]`);c&&c.click();go('#simule')}
+  else if(a==='req'){setR(+v);go('#viajar')}
+  else if(a==='pt'){const p=$$('.pt').find(x=>x.dataset.t===v);p&&p.click();go('#parceiro')}}));
+}
+}
+
 })();
 
 </script>
